@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Dkh Market</title>
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,0.06);
+      --card-2: rgba(255,255,255,0.09);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,0.75);
+      --line: rgba(255,255,255,0.14);
+      --accent: #7c5cff;
+      --accent-2: #22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(124,92,255,0.30), transparent 60%),
+                  radial-gradient(900px 600px at 80% 20%, rgba(34,197,94,0.18), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor: pointer;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(124,92,255,0.95), rgba(124,92,255,0.55));
+      border-color: rgba(124,92,255,0.65);
+    }
+    .btn-primary:hover{
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,0.65));
+    }
+
+    .btn-ghost{
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-ghost:hover{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    /* Header */
+    .site-header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,16,32,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-wrap{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 0;
+      gap: 1rem;
+    }
+    .brand{
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .brand-mark{
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(124,92,255,0.22);
+      border: 1px solid rgba(124,92,255,0.35);
+    }
+    .nav{
+      display: flex;
+      gap: 1rem;
+      color: var(--muted);
+    }
+    .nav a{
+      padding: .4rem .55rem;
+      border-radius: 10px;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Hero */
+    .hero{ padding: 3.2rem 0 2.2rem; }
+    .hero-wrap{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .hero-text h1{
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 .75rem;
+    }
+    .hero-text p{
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .hero-actions{
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .hero-badges{
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .badge{
+      font-size: .92rem;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: .35rem .6rem;
+      border-radius: 999px;
+    }
+
+    .hero-card{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+      display: grid;
+      gap: .8rem;
+      align-content: start;
+    }
+    .stat{
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: .9rem;
+    }
+    .stat-number{
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .stat-label{
+      margin: .15rem 0 0;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section{ padding: 2.4rem 0; }
+    .section.alt{
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .section-head{
+      display: grid;
+      gap: .25rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-head h2{ margin: 0; font-size: 1.7rem; }
+    .section-head p{ margin: 0; color: var(--muted); }
+
+    .grid{ display: grid; gap: 1rem; }
+    .services{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pricing{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .service-card, .price-card{
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 1.1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .service-card:hover, .price-card:hover{
+      transform: translateY(-2px);
+      background: var(--card-2);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .service-card .icon{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(124,92,255,0.16);
+      border: 1px solid rgba(124,92,255,0.28);
+      margin-bottom: .8rem;
+      font-size: 1.25rem;
+    }
+    .service-card h3, .price-card h3{ margin: 0 0 .35rem; }
+    .service-card p, .price-card p{ margin: 0 0 .8rem; color: var(--muted); }
+
+    .list{
+      margin: 0 0 .9rem;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+    .list li{ margin: .2rem 0; }
+
+    .link{
+      color: rgba(234,240,255,0.9);
+      font-weight: 700;
+      display: inline-flex;
+      gap: .4rem;
+      align-items: center;
+    }
+    .link:hover{ text-decoration: underline; }
+
+    .featured{
+      border-color: rgba(124,92,255,0.35);
+      background: linear-gradient(180deg, rgba(124,92,255,0.18), rgba(255,255,255,0.05));
+    }
+    .featured .icon{
+      background: rgba(34,197,94,0.16);
+      border-color: rgba(34,197,94,0.25);
+    }
+
+    /* Pricing */
+    .price{
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin: 0 0 .8rem;
+      color: var(--text);
+    }
+    .popular{
+      border-color: rgba(34,197,94,0.35);
+      background: linear-gradient(180deg, rgba(34,197,94,0.12), rgba(255,255,255,0.05));
+      position: relative;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .82rem;
+      font-weight: 800;
+      color: rgba(234,240,255,0.9);
+      border: 1px solid rgba(34,197,94,0.35);
+      background: rgba(34,197,94,0.14);
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      margin-bottom: .7rem;
+    }
+
+    /* Contact */
+    .contact{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .contact-text p{ color: var(--muted); margin-top: .35rem; }
+    .contact-info p{ margin: .3rem 0; color: var(--muted); }
+
+    .contact-form{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 1.1rem;
+    }
+    label{
+      display: grid;
+      gap: .45rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+    input, textarea{
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(11,16,32,0.35);
+      color: var(--text);
+      padding: .8rem .9rem;
+      outline: none;
+    }
+    input:focus, textarea:focus{ border-color: rgba(124,92,255,0.6); }
+    .form-note{
+      margin: .75rem 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Footer */
+    .footer{
+      padding: 1.6rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(11,16,32,0.55);
+    }
+    .footer-wrap{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+    }
+    .footer-links{
+      display: flex;
+      gap: .9rem;
+    }
+    .footer-links a:hover{
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+.logo-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white; /* bisa diganti sesuai tema */
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-wrap{ grid-template-columns: 1fr; }
+      .services{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact{ grid-template-columns: 1fr; }
+      .nav{ display: none; }
+    }
+    @media (max-width: 560px){
+      .services{ grid-template-columns: 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<!-- Floating WA + FB Right Bottom -->
+<div style="
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    z-index:999;
+">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/6285693436052?text=Halo%20DKH%20SHOP%20MARKET"
+       target="_blank"
+       style="
+        background:#25D366;
+        color:white;
+        padding:12px 18px;
+        border-radius:50px;
+        text-decoration:none;
+        font-weight:bold;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.3);
+       ">
+        💬 WhatsApp Admin
+    </a>
+
+    <a href="https://chat.whatsapp.com/Jw8BBhN6N7V1VrR5DXyVd4"
+       target="_blank"
+       style="
+        background:#7f4afadc;
+        color:white;
+        padding:12px 18px;
+        border-radius:50px;
+        text-decoration:none;
+        font-weight:bold;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.3);
+       ">
+        Group Order
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://facebook.com/kazuya.jebeh"
+       target="_blank"
+       style="
+        background:#1877F2;
+        color:white;
+        padding:12px 18px;
+        border-radius:50px;
+        text-decoration:none;
+        font-weight:bold;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.3);
+       ">
+        📘 Facebook Real
+    </a>
+
+</div>
+
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-wrap">
+     <a class="brand" href="#">
+  <div class="logo-circle">
+    <img src="https://files.catbox.moe/8mof07.jpg" alt="Logo">
+  </div>
+  <span class="brand-name">DKH SHOP MARKET</span>
+</a>
+
+
+      <nav class="nav">
+        <a href="#layanan">Layanan</a>
+        <a href="#harga">Harga</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-text">
+          <h1>PLATFORM PRODUK DIGITAL</h1>
+          <p>
+            Kami menawarkan berbagai produk digital dengan harga yang sangat terjangkau, aman, bergaransi dan siap untuk dijual kembali.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#layanan">Lihat Layanan</a>
+            <a class="btn btn-ghost" href="#harga">Metode Pengajaran</a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="badge">⚡ Cepat</span>
+            <span class="badge">🔒 Aman</span>
+            <span class="badge">📈 Bergaransi</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="stat">
+            <p class="stat-number">2000+</p>
+            <p class="stat-label">Orderan Selesai</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">4.8/5</p>
+            <p class="stat-label">Rating Pembeli</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">24/7</p>
+            <p class="stat-label">Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Layanan Kami</h2>
+          <p>Pilih layanan sesuai kebutuhan kamu.</p>
+        </div>
+
+        <div class="grid services">
+          <article class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Aplikasi Streaming</h3>
+            <p>Tersedia berbagai akun premium streaming. Cocok untuk kamu yang suka nonton</p>
+            <ul class="list">
+              <li>Netflix Premium</li>
+              <li>Vidio Premium</li>
+              <li>Prime Vidio</li>
+              <li>Disney Hostart</li>
+              <li>Dll</li>
+            </ul>
+            <a class="link" href="#kontak">Tanya layanan →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Aplikasi Editing</h3>
+            <p>Tersedia berbagai akun premium editing. Cocok untuk kamu yang suka ngedit vidio</p>
+            <ul class="list">
+              <li>Capcut Pro</li>
+              <li>Alight Motion</li>
+              <li>Picsart</li>
+              <li>Canva</li>
+              <li>Dll</li>
+            </ul>
+            <a class="link" href="#kontak">Tanya layanan →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Aplikasi AI</h3>
+            <p>Tersedia berbagai akun premium ai canggih. Cocok untuk membantu masalah kamu</p>
+            <ul class="list">
+              <li>Chatgpt</li>
+              <li>Gemini</li>
+              <li>Perplexity</li>
+              <li>Dll</li>
+            </ul>
+            <a class="link" href="#kontak">Tanya layanan →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Aplikasi Vpn</h3>
+            <p>Tersedia berbagai akun premium. cocok buat kamu yang pengen akses website terblokir</p>
+            <ul class="list">
+              <li>HMA Vpn</li>
+              <li>Sufershark Vpn</li>
+              <li>Nord Vpn</li>
+              <li>Express Vpn</li>
+              <li>Dll</li>
+            </ul>
+            <a class="link" href="#kontak">Tanya layanan →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Aplikasi Music</h3>
+            <p>Tersedia berbagai akun premium. Cocok untuk kamu yang malas terganggu iklan</p>
+            <ul class="list">
+              <li>Spotify</li>
+              <li>Youtube</li>
+              <li>Apple Music</li>
+              <li>Dll</li>
+            </ul>
+            <a class="link" href="#kontak">Tanya layanan →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="harga" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Paket Harga</h2>
+          <p>Metode bisa di sesuaikan sesuai yang dibutuhkan.</p>
+        </div>
+
+        <div class="grid pricing">
+          <div class="price-card">
+            <h3>Paket 1</h3>
+            <p class="price">Rp 150.000</p>
+            <ul class="list">
+              <li>Metode Zoom 14 Hari</li>
+              <li>Metode Wink 7 Hari</li>
+              <li>Metode Gemini Pro 1 Bulan</li>
+            </ul>
+            <a class="btn btn-primary" 
+   href="https://wa.me/6285693436052?text=Halo%20DKH%20SHOP%20MARKET,%20saya%20ingin%20order%20Paket%201%20Rp%20150.000%20(Metode%20Zoom%2014%20Hari%20+%20Wink%207%20Hari%20+%20Gemini%20Pro%201%20Bulan)"
+   target="_blank">
+   Pilih Paket 1
+</a>
+
+          </div>
+
+          <div class="price-card popular">
+            <h3>Paket 2</h3>
+            <p class="price">Rp 170.000</p>
+            <ul class="list">
+              <li>Metode Canva Pro 1 Bulan</li>
+              <li>Metode Youtube 1 Bulan</li>
+              <li>Metode Spotify 1 Bulan</li>
+            </ul>
+            <a class="btn btn-primary" 
+   href="https://wa.me/6285693436052?text=Halo%20DKH%20SHOP%20MARKET,%20saya%20ingin%20order%20Paket%202%20harga%20170.000%20(Canva%20Pro%201%20Bulan%20+%20Youtube%201%20Bulan%20+%20Spotify%201%20Bulan)"
+   target="_blank">
+   Pilih Paket 2
+</a>
+
+          </div>
+
+          <div class="price-card">
+            <h3>Paket 3</h3>
+            <p class="price">Rp 1.000.0000</p>
+            <ul class="list">
+              <li>Metode Getcontact 1 Bulan</li>
+              <li>Metode Chatgpt 1 Bulan</li>
+            </ul>
+            <a class="btn btn-primary" 
+   href="https://wa.me/6285693436052?text=Halo%20DKH%20SHOP%20MARKET,%20saya%20ingin%20order%20Paket%203%20harga%201.000.000%20(Metode%20Getcontact%201%20Bulan%20+%20ChatGPT%201%20Bulan)"
+   target="_blank">
+   Pilih Paket 3
+</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontak" class="section">
+      <div class="container contact">
+        <div class="contact-text">
+          <h2>Kontak</h2>
+          <div class="contact-info">
+            <p><strong>Email:</strong> dkhshop7@gmail.com</p>
+            <p><strong>Jam kerja:</strong> Senin–Minggu, 09.00–22.00</p>
+            <p><strong>Libur:</strong> Tergantung Kesibukan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+   
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> DKH SHOP MARKET OFFICIAL</p>
+      <div class="footer-links">
+        <a href="#layanan">Layanan</a>
+        <a href="#harga">Harga</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
